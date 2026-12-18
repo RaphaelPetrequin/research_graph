@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<!--STYLE--></head><body>
+<header><b>Research</b><input id="q" placeholder="Search nodes…">
+<select id="filter">
+    <option value="all">All types</option>
+    <option>domain</option>
+    <option>concept</option>
+    <option>hypothesis</option>
+    <option>experiment</option>
+    <option>paper</option>
+</select>
+<button id="reset">Reset view</button></header>
+<main><svg id="map"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd166"/></marker></defs></svg>
+<aside id="panel"></aside></main>
+<script>window.GRAPH_DATA=__GRAPH_DATA__;</script>
+<!--APP--></body></html>

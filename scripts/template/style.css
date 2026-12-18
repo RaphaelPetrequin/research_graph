@@ -1,0 +1,75 @@
+/* ---------- Colors and sizes (change the look here) ---------- */
+:root {
+  --bg: #18212f;          /* page background */
+  --panel: #222d40;       /* node fill, inputs */
+  --line: #344155;        /* separators */
+  --text: #eef2f7;
+  --muted: #9aa8bc;
+  --link: #9cc7ff;
+}
+
+/* ---------- Page layout: header on top, map + side panel below ---------- */
+* { box-sizing: border-box; }
+body {
+  margin: 0; height: 100vh;
+  display: flex; flex-direction: column;
+  background: var(--bg); color: var(--text);
+  font: 14px Barlow, system-ui, sans-serif;
+}
+header {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  padding: 10px 14px; border-bottom: 1px solid var(--line);
+}
+header b { margin-right: auto; font-size: 18px; }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 290px; }
+
+input, select, button {
+  font: inherit; color: inherit;
+  padding: 6px 10px; background: var(--panel);
+  border: 1px solid #46566f; border-radius: 6px;
+}
+a { color: var(--link); }
+.muted { color: var(--muted); }
+
+/* ---------- Side panel ---------- */
+aside { padding: 16px; overflow: auto; border-left: 1px solid var(--line); }
+aside button { display: block; width: 100%; margin: 6px 0; text-align: left; }
+.rel { display: flex; gap: 6px; align-items: center; }   /* one relation = button + GitHub link */
+.rel button { flex: 1; width: auto; }
+.rel a { padding: 6px 8px; text-decoration: none; }
+
+/* ---------- Map ---------- */
+svg { width: 100%; height: 100%; cursor: grab; user-select: none; touch-action: none; }
+
+/* Nodes: each one sets its own --c (its domain color) from the JS */
+.node { cursor: pointer; transition: opacity .2s; }
+.node rect { fill: var(--panel); stroke: var(--c); stroke-width: 2; }
+.node text { fill: var(--text); text-anchor: middle; font-size: 13px; }
+.node .kind { fill: var(--muted); font-size: 10px; }
+
+.node.domain rect { fill: var(--c); }                    /* domains are filled blocks */
+.node.domain text { fill: #111a28; font-weight: 600; }
+.node.hypothesis rect { stroke-dasharray: 6 3; }         /* hypotheses: dashed border */
+.node.experiment rect { rx: 21; }                        /* experiments: pill shape */
+
+/* Branches: the tree lines between a node and its parent */
+.branch { fill: none; stroke: var(--c); stroke-width: 2.5; transition: opacity .2s; }
+.branch.supports { stroke-dasharray: 9 5; }
+
+/* Focus states */
+.off { opacity: .13; }                                   /* dimmed: not related to the focus */
+.node.chosen rect, .node:focus-visible rect { stroke: #fff; stroke-width: 4; }
+
+/* Relations drawn only when a node is focused */
+.link { fill: none; stroke: #fff; stroke-width: 1.8; stroke-dasharray: 3 4; }
+.link.supports { stroke: #ffd166; stroke-dasharray: none; }
+.tag { fill: #fff; font-size: 11px; text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+
+/* ---------- Small screens: panel goes under the map ---------- */
+@media (max-width: 700px) {
+  main { grid-template-columns: 1fr; grid-template-rows: 65% 35%; }
+  aside { border: 0; border-top: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .node, .branch { transition: none; }
+}
